@@ -10,6 +10,14 @@ audience: "AI coding agents"
 
 # WikiTree Styling
 
+## WikiTree Style Guide
+
+The [WikiTree Style Guide](https://www.wikitree.com/css/guide/) is the authoritative reference for WikiTree user interface design and component usage.
+
+When creating or modifying a user interface, retrieve and review the relevant Style Guide sections and their HTML examples before implementation.
+
+Reuse the demonstrated components, markup, CSS classes, and visual conventions. Do not merely load the WikiTree stylesheets and then create an independent visual design.
+
 ## CSS Framework
 
 WikiTree uses Bootstrap 5.3 with additional WikiTree-specific stylesheets.
@@ -159,7 +167,11 @@ Reuse existing WikiTree icons and image assets where suitable.
 
 Prefer existing CSS classes and variables over duplicated style definitions.
 
-Introduce custom styles when the existing framework does not provide the required presentation.
+Do not redefine established WikiTree colors, typography, buttons, links, form controls, or navigation components when existing styles provide the required presentation.
+
+Introduce custom styles only when the existing framework does not provide the required presentation, such as specialized genealogical charts and visualizations.
+
+Custom styles must remain visually consistent with the WikiTree Style Guide.
 
 Scope custom styles to the relevant application or component.
 
