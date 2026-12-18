@@ -69,7 +69,7 @@ Use a single H1 for the page title.
 | H2 | Headline Case |
 | H3 and below | Sentence case |
 
-Use `h6.cat` for category headings. Avoid using H6 for general section headings.
+The `h6.cat` element is reserved for category headings. Do not use it as a general-purpose section heading or field label.
 
 ### Links
 

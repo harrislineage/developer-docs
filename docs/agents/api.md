@@ -28,6 +28,18 @@ For actions that return profile data, consult the [getProfile field reference](h
 - POST parameters: `application/x-www-form-urlencoded`
 - Response format: JSON
 
+### Browser-Based API Access
+
+Browser-based API requests are subject to Cross-Origin Resource Sharing (CORS) restrictions.
+
+The WikiTree Apps Server (`apps.wikitree.com`) provides a supported hosting environment for browser-based applications.
+
+When delivering a browser-based application that uses the WikiTree API, MUST inform the user of these restrictions and provide instructions for hosting and testing the application in a supported environment.
+
+Direct users who need hosting to the [WikiTree Apps Server documentation](https://www.wikitree.com/wiki/Help:WikiTree_Apps_Server) for instructions on requesting an account and hosting their applications.
+
+Do not instruct users to disable browser security protections to bypass CORS restrictions.
+
 ## Application Identification
 
 Include a consistent, descriptive `appId` parameter with API requests.
@@ -260,6 +272,10 @@ Validate the response against the documented structure and status conventions of
 
 API status values may be numeric, strings, or absent, depending on the action. Do not assume a universal response or error structure across API actions.
 
+Preserve underlying error information for troubleshooting. Do not report all request failures as network connectivity issues.
+
+Retry only failures that are reasonably expected to be temporary. Respect the `Retry-After` response header when provided. Do not repeatedly retry known CORS, authentication, or access restriction failures.
+
 ## Data Interpretation
 
 ### Dates
@@ -296,6 +312,8 @@ Distinguish between recorded parental relationships and biological parental rela
 
 Do not interpret missing or privacy-restricted relationship information as confirmation that a relationship does not exist.
 
+Do not interpret an omitted relationship field as confirmation that the relationship is not recorded. Distinguish between unknown, restricted, and unavailable relationship information where the API response permits.
+
 ### Retry Behavior
 
 Use bounded retries and increasing delays for temporary failures where appropriate.
@@ -318,13 +336,3 @@ Account for changes to profile information, relationships, identifiers, and priv
 Do not share cached authenticated information across users unless the information is independently available to those users.
 
 Avoid introducing persistent caching of restricted information unless the application can preserve its applicable access restrictions.
-
-## Existing Application Environments
-
-When implementing API functionality within an existing WikiTree application, reuse its established API utilities, authentication integration, and application identification mechanisms where applicable.
-
-Consult the instructions for the applicable development environment:
-
-- [Tree Apps](tree-apps.md)
-- [WikiTree Browser Extension](wbe.md)
-- [Standalone Applications](standalone-apps.md)
